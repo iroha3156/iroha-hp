@@ -1,439 +1,723 @@
 <!DOCTYPE html>
-<html lang="ja" class="scroll-smooth">
+<html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>スピリチュアルカウンセラー 彩映 - IROHA - | 公式ホームページ</title>
-  <meta name="description" content="心の奥にある“本当の声”に寄り添い、あなたらしい一歩を照らす。都内有名占い館での実績を経て独立したスピリチュアルカウンセラー彩映（いろは）の公式サイト。対面（錦糸町レンタルサロン）・Zoomオンラインに対応。">
-
-  <!-- Google Fonts: Noto Serif JP & Noto Sans JP -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>彩映 - IROHA - | 潜在意識とハイヤーセルフからのメッセージ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            iroha: {
-              ivory: '#FAF8F5',
-              cream: '#F3EFEA',
-              sand: '#EAE3D9',
-              gold: '#B89B62',
-              goldLight: '#D5C29A',
-              goldDark: '#8F7440',
-              pink: '#E5D1CE',
-              pinkDeep: '#C8A6A1',
-              pinkSoft: '#F6ECEA',
-              charcoal: '#2E2B28',
-              muted: '#6E675F',
-              border: '#E5DDD2'
-            }
+            washi: '#FAF8F4',
+            washiDark: '#F2EFE9',
+            ink: '#2C2A29',
+            inkLight: '#686460',
+            champagne: '#C5A872',
+            champagneDark: '#A88B54',
+            sage: '#8C9A8E',
+            mist: '#E6E2DA',
           },
           fontFamily: {
-            serif: ['"Noto Serif JP"', 'serif'],
-            sans: ['"Noto Sans JP"', 'sans-serif']
+            serif: ['"Shippori Mincho"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            display: ['"Cormorant Garamond"', 'serif'],
           },
-          boxShadow: {
-            soft: '0 10px 30px -10px rgba(46, 43, 40, 0.08)',
-            card: '0 14px 35px -12px rgba(143, 116, 64, 0.12)',
-            modal: '0 25px 60px -15px rgba(46, 43, 40, 0.22)'
-          }
-        }
-      }
-    }
+          letterSpacing: {
+            editorial: '0.14em',
+            wide: '0.08em',
+          },
+        },
+      },
+    };
   </script>
-
   <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF8F4;
+      color: #2C2A29;
+    }
     body {
-      background-color: #FAF8F5;
-      color: #2E2B28;
       font-family: 'Noto Sans JP', sans-serif;
+      background-color: #FAF8F4;
+      color: #2C2A29;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-
-    /* 微細な和紙風テクスチャ */
-    .washi-bg {
-      background-image:
-        radial-gradient(rgba(184, 155, 98, 0.06) 1px, transparent 0),
-        radial-gradient(rgba(229, 209, 206, 0.12) 1px, transparent 0);
-      background-size: 28px 28px;
-      background-position: 0 0, 14px 14px;
+    .font-editorial {
+      font-family: 'Shippori Mincho', 'Cormorant Garamond', serif;
     }
-
-    /* スクロール出現アニメーション */
-    .fade-in-up {
+    .font-display-serif {
+      font-family: 'Cormorant Garamond', 'Shippori Mincho', serif;
+    }
+    .fade-in-section {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(20px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .fade-in-up.is-visible {
+    .fade-in-section.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
-
-    /* アコーディオン開閉 */
-    .accordion-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .accordion-item.active .accordion-content {
-      grid-template-rows: 1fr;
-    }
-    .accordion-inner {
-      overflow: hidden;
-    }
-    .accordion-icon {
-      transition: transform 0.3s ease;
-    }
-    .accordion-item.active .accordion-icon {
-      transform: rotate(45deg);
-    }
-
-    /* モーダルアニメーション */
-    .modal-backdrop {
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-    }
-    .modal-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-    }
-    .modal-panel {
-      transform: translateY(16px) scale(0.98);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .modal-backdrop.open .modal-panel {
-      transform: translateY(0) scale(1);
-    }
-
-    /* カスタムスクロールバー */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #FAF8F5;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #D5C29A;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #B89B62;
+    .hairline-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(197, 168, 114, 0.45) 50%, transparent 100%);
     }
   </style>
 </head>
-<body class="washi-bg antialiased selection:bg-iroha-pink selection:text-iroha-charcoal">
+<body class="bg-washi text-ink selection:bg-champagne/20 selection:text-ink">
 
-  <!-- 非表示の写真アップロードインプット -->
-  <input id="photo-upload-input" type="file" accept="image/*" class="hidden">
+  <!-- Header -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 bg-washi/85 backdrop-blur-md border-b border-mist/70">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="#" class="group flex items-baseline gap-3 focus:outline-none">
+        <span class="font-editorial text-xl md:text-2xl tracking-editorial text-ink font-medium">彩映</span>
+        <span class="font-display-serif text-xs md:text-sm tracking-[0.25em] text-champagneDark uppercase">- IROHA -</span>
+      </a>
 
-  <!-- =========================================================
-       固定ヘッダーナビゲーション
-  ========================================================== -->
-  <header id="site-header" class="sticky top-0 z-40 bg-iroha-ivory/90 backdrop-blur-md border-b border-iroha-border/80 transition-shadow duration-300">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20">
-        <!-- ブランドロゴ -->
-        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
-          <span class="w-8 h-8 rounded-full bg-gradient-to-br from-iroha-goldLight/50 to-iroha-pink border border-iroha-gold/40 flex items-center justify-center font-serif text-sm text-iroha-goldDark shadow-xs group-hover:scale-105 transition-transform">
-            彩
-          </span>
-          <div class="flex flex-col">
-            <span class="font-serif text-base sm:text-lg font-medium tracking-widest text-iroha-charcoal leading-none">
-              彩映 <span class="text-xs sm:text-sm text-iroha-goldDark font-normal">- IROHA -</span>
-            </span>
-            <span class="text-[10px] tracking-[0.2em] text-iroha-muted mt-1">SPIRITUAL COUNSELOR</span>
-          </div>
-        </a>
-
-        <!-- デスクトップナビゲーション -->
-        <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm text-iroha-charcoal/85">
-          <a href="#concept" class="hover:text-iroha-goldDark transition-colors py-1">コンセプト</a>
-          <a href="#menu" class="hover:text-iroha-goldDark transition-colors py-1">セッションメニュー</a>
-          <a href="#profile" class="hover:text-iroha-goldDark transition-colors py-1">プロフィール</a>
-          <a href="#faq" class="hover:text-iroha-goldDark transition-colors py-1">よくある質問</a>
-          <a href="#reservation" class="px-5 py-2.5 rounded-full bg-iroha-gold hover:bg-iroha-goldDark text-white font-medium shadow-sm hover:shadow transition-all">
-            ご予約・お問い合わせ
-          </a>
-        </nav>
-
-        <!-- モバイルメニューボタン -->
-        <button id="mobile-menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" class="md:hidden p-2.5 rounded-xl text-iroha-charcoal hover:bg-iroha-cream transition-colors">
-          <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- モバイルドロワーメニュー -->
-    <div id="mobile-drawer" class="hidden md:hidden bg-iroha-ivory border-b border-iroha-border px-4 pt-2 pb-6 space-y-1 shadow-lg">
-      <a href="#concept" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-iroha-charcoal hover:bg-iroha-cream">コンセプト</a>
-      <a href="#menu" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-iroha-charcoal hover:bg-iroha-cream">セッションメニュー</a>
-      <a href="#profile" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-iroha-charcoal hover:bg-iroha-cream">プロフィール</a>
-      <a href="#faq" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm text-iroha-charcoal hover:bg-iroha-cream">よくある質問</a>
-      <div class="pt-2">
-        <a href="#reservation" class="mobile-nav-link block w-full text-center px-5 py-3 rounded-full bg-iroha-gold hover:bg-iroha-goldDark text-white text-sm font-medium shadow-sm">
+      <nav class="hidden md:flex items-center gap-9 text-xs tracking-wide text-inkLight">
+        <a href="#concept" class="hover:text-ink transition-colors py-1">コンセプト</a>
+        <a href="#sessions" class="hover:text-ink transition-colors py-1">セッションメニュー</a>
+        <a href="#faq" class="hover:text-ink transition-colors py-1">よくあるご質問</a>
+        <a href="#profile" class="hover:text-ink transition-colors py-1">プロフィール</a>
+        <a
+          href="#booking"
+          class="px-5 py-2.5 border border-champagne/70 text-ink hover:bg-champagne/10 transition-all duration-300 rounded-sm"
+        >
           ご予約・お問い合わせ
         </a>
-      </div>
+      </nav>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="メニューを開く"
+        class="md:hidden p-2 text-ink hover:text-champagneDark transition-colors focus:outline-none"
+      >
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h16.5" />
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-washi border-b border-mist px-6 py-6 space-y-4 text-sm text-inkLight">
+      <a href="#concept" class="block py-1.5 hover:text-ink mobile-nav-link">コンセプト</a>
+      <a href="#sessions" class="block py-1.5 hover:text-ink mobile-nav-link">セッションメニュー</a>
+      <a href="#faq" class="block py-1.5 hover:text-ink mobile-nav-link">よくあるご質問</a>
+      <a href="#profile" class="block py-1.5 hover:text-ink mobile-nav-link">プロフィール</a>
+      <a href="#booking" class="block pt-2 text-ink font-medium border-t border-mist/80 mobile-nav-link">
+        ご予約・お問い合わせ →
+      </a>
     </div>
   </header>
 
-  <main id="top">
-    <!-- =========================================================
-         ヒーローセクション
-    ========================================================== -->
-    <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
-      <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-iroha-pink/35 blur-3xl"></div>
-      <div class="pointer-events-none absolute bottom-0 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-iroha-goldLight/25 blur-3xl"></div>
+  <main>
+    <!-- Hero Section -->
+    <section class="relative min-h-[92vh] flex items-center justify-center pt-20 pb-16 px-6 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 flex items-center justify-center"
+      >
+        <div class="w-[420px] h-[420px] md:w-[620px] md:h-[620px] rounded-full bg-gradient-to-b from-champagne/10 via-sage/5 to-transparent blur-3xl"></div>
+      </div>
 
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- 左側：コピー＆CTA -->
-          <div class="lg:col-span-7 text-center lg:text-left space-y-6 sm:space-y-8 fade-in-up is-visible">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-iroha-goldLight text-xs text-iroha-goldDark tracking-widest">
-              <span class="w-1.5 h-1.5 rounded-full bg-iroha-gold"></span>
-              <span>東京（錦糸町レンタルサロン）・オンラインセッション</span>
-            </div>
+      <div class="relative max-w-3xl mx-auto text-center space-y-8">
+        <p class="font-display-serif text-xs md:text-sm tracking-[0.32em] text-champagneDark uppercase">
+          Subconscious &amp; Higher Self Guidance
+        </p>
 
-            <h1 class="font-serif text-2xl sm:text-4xl lg:text-[2.65rem] font-medium text-iroha-charcoal leading-[1.55] tracking-wider">
-              心の奥にある<br class="hidden sm:inline">“本当の声”に寄り添い、<br>
-              <span class="text-iroha-goldDark">あなたらしい一歩</span>を照らす。
-            </h1>
+        <h1 class="font-editorial text-2xl sm:text-4xl md:text-[2.65rem] leading-[1.65] md:leading-[1.6] tracking-wide text-ink font-normal">
+          潜在意識とハイヤーセルフからの<br class="hidden sm:inline" />メッセージを紐解き、<br />
+          あなた本来の輝きへ導くセッション
+        </h1>
 
-            <p class="text-sm sm:text-base text-iroha-muted leading-[1.95] max-w-xl mx-auto lg:mx-0">
-              都内有名占い館での実績を経て独立したスピリチュアルカウンセラー <strong class="font-medium text-iroha-charcoal">彩映（いろは）</strong> が、恋愛・仕事・人間関係・人生の岐路に立つあなたの想いを丁寧に紐解き、穏やかな未来へと導きます。
-            </p>
+        <div class="w-12 h-[1px] bg-champagne/70 mx-auto my-6"></div>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-              <a href="#reservation" class="w-full sm:w-auto px-8 py-4 rounded-full bg-iroha-gold hover:bg-iroha-goldDark text-white text-sm sm:text-base font-medium shadow-card hover:-translate-y-0.5 transition-all text-center">
-                セッションを予約する
-              </a>
-              <a href="#menu" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white hover:bg-iroha-cream text-iroha-charcoal border border-iroha-border text-sm sm:text-base font-medium transition-all text-center">
-                メニュー・料金を見る
-              </a>
-            </div>
+        <p class="text-sm md:text-[15px] leading-[2.1] text-inkLight max-w-xl mx-auto font-light">
+          日々の喧騒や思考の癖から少し離れ、静かな対話を通して<br class="hidden sm:inline" />
+          心の奥にある本当の願いと、これから進むべき道筋を丁寧に照らします。
+        </p>
 
-            <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-iroha-muted">
-              <span class="flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-iroha-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                錦糸町レンタルサロン対面
-              </span>
-              <span class="flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-iroha-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                全国対応 Zoomオンライン
-              </span>
-              <span class="flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-iroha-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                秘密厳守・安心の対話
-              </span>
-            </div>
-          </div>
-
-          <!-- 右側：和モダンビジュアル -->
-          <div class="lg:col-span-5 relative fade-in-up is-visible">
-            <div class="relative mx-auto max-w-sm sm:max-w-md">
-              <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-iroha-pink/60 via-iroha-cream to-iroha-goldLight/40 -z-10"></div>
-
-              <div class="relative rounded-[1.75rem] overflow-hidden bg-iroha-cream border border-iroha-goldLight/70 shadow-card aspect-[4/5]">
-                <img
-                  id="hero-counselor-img"
-                  src="Screenshot_20221220-204748~2.png"
-                  alt="スピリチュアルカウンセラー 彩映（いろは）"
-                  class="w-full h-full object-cover object-top"
-                  onerror="this.onerror=null; this.src='https://placehold.co/640x800/F3EFEA/8F7440?text=IROHA+Counselor';"
-                >
-                <div class="absolute inset-0 bg-gradient-to-t from-iroha-charcoal/55 via-transparent to-transparent"></div>
-
-                <div class="absolute top-3.5 left-3.5 z-10">
-                  <label for="photo-upload-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white text-iroha-charcoal text-[11px] font-medium shadow-sm backdrop-blur-xs transition-colors">
-                    <svg class="w-3.5 h-3.5 text-iroha-goldDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                    <span>写真を反映</span>
-                  </label>
-                </div>
-
-                <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6 text-white">
-                  <p class="text-[11px] tracking-[0.22em] text-iroha-pink uppercase">Spiritual Counselor</p>
-                  <p class="font-serif text-xl sm:text-2xl tracking-wider mt-0.5">彩映 <span class="text-sm font-normal text-iroha-ivory/90">（いろは）</span></p>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="#booking"
+            class="w-full sm:w-auto px-9 py-3.5 bg-ink text-washi text-xs md:text-sm tracking-editorial hover:bg-ink/90 transition-all duration-300 rounded-sm"
+          >
+            セッションを予約する
+          </a>
+          <a
+            href="#sessions"
+            class="w-full sm:w-auto px-9 py-3.5 border border-champagne/70 text-ink text-xs md:text-sm tracking-editorial hover:bg-champagne/10 transition-all duration-300 rounded-sm"
+          >
+            メニューを見る
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         コンセプトセクション
-    ========================================================== -->
-    <section id="concept" class="py-16 sm:py-24 bg-white/70 border-y border-iroha-border/80">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mx-auto text-center mb-12 sm:mb-16 fade-in-up">
-          <p class="text-xs tracking-[0.25em] text-iroha-goldDark uppercase mb-2">Concept</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-iroha-charcoal tracking-wide mb-4">
-            彩映（いろは）が大切にしていること
-          </h2>
-          <div class="w-12 h-px bg-iroha-gold mx-auto mb-5"></div>
-          <p class="text-sm sm:text-base text-iroha-muted leading-relaxed">
-            誰にも言えない想いや、答えの出ない迷いを抱えたとき。<br class="hidden sm:inline">
-            安心して本音を預けられる場所と、前向きに歩むための視座をお届けします。
-          </p>
+    <div class="hairline-divider max-w-5xl mx-auto"></div>
+
+    <!-- Concept Section -->
+    <section id="concept" class="py-24 md:py-32 px-6">
+      <div class="max-w-3xl mx-auto fade-in-section">
+        <div class="text-center mb-14">
+          <span class="font-display-serif text-xs tracking-[0.28em] text-champagneDark uppercase block mb-2">Concept</span>
+          <h2 class="font-editorial text-2xl md:text-3xl tracking-editorial text-ink font-normal">コンセプト</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          <div class="bg-iroha-ivory rounded-3xl p-7 sm:p-8 border border-iroha-border shadow-soft fade-in-up">
-            <h3 class="font-serif text-lg sm:text-xl font-medium text-iroha-charcoal mb-3">
-              潜在意識とハイヤーセルフからのメッセージ
-            </h3>
-            <p class="text-sm text-iroha-muted leading-[1.9]">
-              表面的な悩みだけでなく、あなたの潜在意識やハイヤーセルフが伝えようとしている本質的なメッセージを読み解き、今必要な気づきをお渡しします。
-            </p>
-          </div>
-
-          <div class="bg-iroha-ivory rounded-3xl p-7 sm:p-8 border border-iroha-border shadow-soft fade-in-up">
-            <h3 class="font-serif text-lg sm:text-xl font-medium text-iroha-charcoal mb-3">
-              押し付けない、穏やかな対話
-            </h3>
-            <p class="text-sm text-iroha-muted leading-[1.9]">
-              一方的に決めつけるのではなく、お気持ちに寄り添いながら選択肢を整理します。心がふっと軽くなり、ご自身の納得感をもって歩み出せる時間を大切にしています。
-            </p>
-          </div>
-
-          <div class="bg-iroha-ivory rounded-3xl p-7 sm:p-8 border border-iroha-border shadow-soft fade-in-up">
-            <h3 class="font-serif text-lg sm:text-xl font-medium text-iroha-charcoal mb-3">
-              日常につながる実践的な視点
-            </h3>
-            <p class="text-sm text-iroha-muted leading-[1.9]">
-              神秘的なお話だけで終わらせず、明日の言葉や行動に活かせる現実的なヒントへと落とし込みます。日常の中で穏やかな変化を感じていただけるサポートを行います。
-            </p>
-          </div>
+        <div class="space-y-7 text-sm md:text-[15.5px] leading-[2.2] text-inkLight font-light">
+          <p>
+            私たちが迷いや苦しさを感じる時、多くの場合は「こうあるべき」「失敗してはいけない」という表層の思考や、過去の経験から生まれた潜在意識のパターンに心が覆われています。
+          </p>
+          <p>
+            彩映（いろは）のセッションでは、占いによる未来の決めつけや依存を生む助言ではなく、あなたの内側にある<strong class="font-normal text-ink">潜在意識</strong>と、より高い視点から見守る<strong class="font-normal text-ink">ハイヤーセルフ</strong>の感覚に静かに耳を澄ませます。
+          </p>
+          <p>
+            絡まった糸をひとつずつほどくように今の状態を整理し、あなた自身が納得して選択できる「光の軸」を取り戻すお手伝いをいたします。
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         セッションメニューセクション
-    ========================================================== -->
-    <section id="menu" class="py-16 sm:py-24">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mx-auto text-center mb-10 sm:mb-12 fade-in-up">
-          <p class="text-xs tracking-[0.25em] text-iroha-goldDark uppercase mb-2">Session Menu</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-iroha-charcoal tracking-wide mb-4">
-            セッションメニュー・料金
-          </h2>
-          <div class="w-12 h-px bg-iroha-gold mx-auto mb-5"></div>
-          <p class="text-sm sm:text-base text-iroha-muted leading-relaxed">
-            対面・オンライン（Zoom）ともに同一料金です。<br class="hidden sm:inline">
-            お話しされたい内容やご希望に合わせてお選びください。
+    <div class="hairline-divider max-w-5xl mx-auto"></div>
+
+    <!-- Session Menu Section -->
+    <section id="sessions" class="py-24 md:py-32 px-6 bg-washiDark/50">
+      <div class="max-w-4xl mx-auto fade-in-section">
+        <div class="text-center mb-16">
+          <span class="font-display-serif text-xs tracking-[0.28em] text-champagneDark uppercase block mb-2">Sessions</span>
+          <h2 class="font-editorial text-2xl md:text-3xl tracking-editorial text-ink font-normal">セッションメニュー</h2>
+          <p class="mt-4 text-xs md:text-sm text-inkLight leading-relaxed">
+            対面・オンライン（Zoom）の2つのスタイルをご用意しています。<br class="hidden sm:inline" />
+            ご希望に合わせてお選びください。
           </p>
         </div>
 
-        <!-- フィルタリングタブ -->
-        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10 fade-in-up">
-          <button type="button" data-filter="all" class="menu-filter-btn active px-5 py-2.5 rounded-full bg-iroha-gold text-white text-xs sm:text-sm font-medium shadow-sm transition-all">
-            すべて表示
-          </button>
-          <button type="button" data-filter="inperson" class="menu-filter-btn px-5 py-2.5 rounded-full bg-white text-iroha-charcoal border border-iroha-border hover:border-iroha-gold text-xs sm:text-sm font-medium transition-all">
-            対面カウンセリング
-          </button>
-          <button type="button" data-filter="online" class="menu-filter-btn px-5 py-2.5 rounded-full bg-white text-iroha-charcoal border border-iroha-border hover:border-iroha-gold text-xs sm:text-sm font-medium transition-all">
-            オンライン（Zoom）
-          </button>
-        </div>
+        <div class="space-y-10">
+          <!-- In-person Session Card -->
+          <article class="bg-washi border border-mist p-8 md:p-11 rounded-sm shadow-[0_4px_24px_rgba(44,42,41,0.03)]">
+            <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 pb-6 border-b border-mist/80">
+              <div>
+                <span class="font-display-serif text-xs tracking-[0.22em] text-champagneDark uppercase">In-Person Session</span>
+                <h3 class="font-editorial text-xl md:text-2xl text-ink mt-1 font-normal">対面セッション</h3>
+              </div>
+              <p class="text-xs text-inkLight">都内ラウンジ・静かな個室スペース等</p>
+            </div>
 
-        <!-- 2カラムカード -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          <!-- ① 対面カウンセリング -->
-          <div data-category="inperson" class="menu-card bg-white rounded-3xl p-7 sm:p-8 border border-iroha-border shadow-card flex flex-col justify-between fade-in-up">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full bg-iroha-pinkSoft text-iroha-goldDark text-xs font-medium">
-                  ① 対面カウンセリング
-                </span>
-                <span class="text-xs text-iroha-muted">錦糸町レンタルサロン</span>
+            <p class="mt-6 text-sm leading-[2] text-inkLight font-light">
+              空間の空気感や表情の微細な変化を共有しながら、落ち着いて深い対話を行うセッションです。気持ちを言葉にしづらい方や、対面ならではの安心感を大切にしたい方におすすめです。
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 bg-washiDark/60 border border-mist/80 rounded-sm">
+                <div class="flex items-baseline justify-between">
+                  <span class="font-editorial text-base text-ink">スタンダード 60分</span>
+                  <span class="font-editorial text-lg text-ink">¥12,000</span>
+                </div>
               </div>
 
-              <h3 class="font-serif text-xl sm:text-2xl font-medium text-iroha-charcoal mb-3">
-                対面セッション
-              </h3>
-
-              <p class="text-sm text-iroha-muted leading-relaxed mb-6">
-                錦糸町の落ち着いたレンタルサロンにて直接お会いし、空気感や表情も大切にしながら丁寧に紐解いていくセッションです。
-              </p>
-
-              <div class="space-y-3 mb-6">
-                <div class="p-4 rounded-2xl bg-iroha-ivory border border-iroha-border/80 flex items-center justify-between gap-3">
-                  <div>
-                    <p class="text-sm font-medium text-iroha-charcoal">スタンダード 60分</p>
-                    <p class="text-xs text-iroha-muted mt-0.5">ひとつのテーマや今の迷いを整理したい方に</p>
-                  </div>
-                  <p class="font-serif text-base sm:text-lg font-medium text-iroha-goldDark whitespace-nowrap">
-                    ¥10,000<span class="text-xs font-sans font-normal text-iroha-muted">（税込）</span>
-                  </p>
+              <div class="p-5 bg-washiDark/60 border border-mist/80 rounded-sm">
+                <div class="flex items-baseline justify-between">
+                  <span class="font-editorial text-base text-ink">じっくり深掘り 90分</span>
+                  <span class="font-editorial text-lg text-ink">¥17,000</span>
                 </div>
-
-                <div class="p-4 rounded-2xl bg-iroha-ivory border border-iroha-border/80 flex items-center justify-between gap-3">
-                  <div>
-                    <p class="text-sm font-medium text-iroha-charcoal">じっくり深掘り 90分</p>
-                    <p class="text-xs text-iroha-muted mt-0.5">複数のご相談や背景まで深く向き合いたい方に</p>
-                  </div>
-                  <p class="font-serif text-base sm:text-lg font-medium text-iroha-goldDark whitespace-nowrap">
-                    ¥15,000<span class="text-xs font-sans font-normal text-iroha-muted">（税込）</span>
-                  </p>
-                </div>
+                <p class="mt-1.5 text-xs text-inkLight leading-relaxed">複数テーマの整理や、根本原因への丁寧なアプローチをご希望の方に。</p>
               </div>
             </div>
 
-            <div class="pt-2">
-              <a href="#reservation" class="block w-full py-3.5 px-5 rounded-full bg-iroha-gold hover:bg-iroha-goldDark text-white text-center text-sm font-medium transition-colors">
+            <div class="mt-8 pt-6 border-t border-mist/60 flex justify-end">
+              <a
+                href="#booking"
+                data-select-session="対面セッション"
+                class="select-session-btn inline-flex items-center justify-center px-7 py-3 bg-ink text-washi text-xs tracking-editorial hover:bg-ink/90 transition-colors rounded-sm"
+              >
                 対面セッションを予約する
               </a>
             </div>
-          </div>
+          </article>
+          <!-- Online Zoom Session Card -->
+          <article class="bg-washi border border-mist p-8 md:p-11 rounded-sm shadow-[0_4px_24px_rgba(44,42,41,0.03)]">
+            <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 pb-6 border-b border-mist/80">
+              <div>
+                <span class="font-display-serif text-xs tracking-[0.22em] text-champagneDark uppercase">Online Session</span>
+                <h3 class="font-editorial text-xl md:text-2xl text-ink mt-1 font-normal">オンライン（Zoom）セッション</h3>
+              </div>
+              <p class="text-xs text-inkLight">全国・海外からご自宅などリラックスできる環境で</p>
+            </div>
 
-          <!--             <li>訴訟・契約・親権・相続などの法的トラブルや税務・専門資格が必要な判断</li>
-            <li>その他、公序良俗に反する内容やカウンセラーが対応困難と判断したご相談</li>
-          </ul>
+            <p class="mt-6 text-sm leading-[2] text-inkLight font-light">
+              移動の負担なく、ご自宅や慣れ親しんだ空間から安心してご参加いただけるオンラインセッションです。お子様がいらっしゃる方や、遠方にお住まいの方にもご利用いただいています。
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 bg-washiDark/60 border border-mist/80 rounded-sm">
+                <div class="flex items-baseline justify-between">
+                  <span class="font-editorial text-base text-ink">スタンダード 60分</span>
+                  <span class="font-editorial text-lg text-ink">¥10,000</span>
+                </div>
+              </div>
+
+              <div class="p-5 bg-washiDark/60 border border-mist/80 rounded-sm">
+                <div class="flex items-baseline justify-between">
+                  <span class="font-editorial text-base text-ink">じっくり深掘り 90分</span>
+                  <span class="font-editorial text-lg text-ink">¥15,000</span>
+                </div>
+                <p class="mt-1.5 text-xs text-inkLight leading-relaxed">流れを俯瞰しながら、心の整理と行動の指針を丁寧に言語化したい方に。</p>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-mist/60 flex justify-end">
+              <a
+                href="#booking"
+                data-select-session="オンライン（Zoom）セッション"
+                class="select-session-btn inline-flex items-center justify-center px-7 py-3 bg-ink text-washi text-xs tracking-editorial hover:bg-ink/90 transition-colors rounded-sm"
+              >
+                Zoomセッションを予約する
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         プロフィールセクション
-    ========================================================== -->
-    <section id="profile" class="py-16 sm:py-24 bg-white/70 border-y border-iroha-border/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mx-auto text-center mb-12 fade-in-up">
-          <p class="text-xs tracking-[0.25em] text-iroha-goldDark uppercase mb-2">Profile</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-iroha-charcoal tracking-wide mb-4">
-            カウンセラー紹介
-          </h2>
-          <div class="w-12 h-px bg-iroha-gold mx-auto"></div>
+    <div class="hairline-divider max-w-5xl mx-auto"></div>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 md:py-32 px-6">
+      <div class="max-w-3xl mx-auto fade-in-section">
+        <div class="text-center mb-16">
+          <span class="font-display-serif text-xs tracking-[0.28em] text-champagneDark uppercase block mb-2">FAQ</span>
+          <h2 class="font-editorial text-2xl md:text-3xl tracking-editorial text-ink font-normal">よくあるご質問</h2>
         </div>
 
-        <div class="bg-iroha-ivory rounded-3xl p-7 sm:p-10 border border-iroha-border shadow-soft fade-in-up">
-          <div class="space-y-4">
-            <p class="text-xs tracking-[0.2em] text-iroha-goldDark">SPIRITUAL COUNSELOR</p>
-            <h3 class="font-serif text-2xl font-medium text-iroha-charcoal">
-              彩映 <span class="text-base font-normal text-iroha-muted">（いろは）</span>
-            </h3>
-            <p class="text-sm sm:text-base text-iroha-muted leading-[1.95]">
-              都内有名占い館での対面鑑定やイベント出演を重ねた後、独立。お一人おひとりの心の声や流れに静かに耳を澄ませながら、今のあなたに必要なメッセージと現実的な一歩を分かりやすくお伝えしています。
-            </p>
-            <p class="text-sm sm:text-base text-iroha-muted leading-[1.95]">
-              恋愛・パートナーシップ、お仕事やキャリア、人間関係、ご家族のことなど、言葉にしづらいお悩みも安心してお話しください。
-            </p>
+        <div class="divide-y divide-mist border-t border-b border-mist">
+          <!-- FAQ 1 -->
+          <div class="py-6">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-start justify-between gap-4 text-left focus:outline-none group"
+              aria-expanded="true"
+            >
+              <span class="font-editorial text-base md:text-[17px] text-ink group-hover:text-champagneDark transition-colors leading-relaxed">
+                Q. Zoomオンラインはどのように参加しますか？
+              </span>
+              <span class="faq-icon text-champagneDark text-lg leading-none mt-1 select-none">−</span>
+            </button>
+            <div class="faq-panel mt-4 text-sm leading-[2.05] text-inkLight font-light space-y-3">
+              <p>
+                ご予約確定後、セッション日時までにZoomの参加用URLをメールでお送りします。スマートフォン・タブレット・パソコンのいずれからでも、URLをクリックするだけでご参加いただけます（事前または初回接続時にZoomアプリのインストール・起動が必要となる場合があります）。
+              </p>
+              <p>
+                通信環境が安定した静かな場所からのご接続をおすすめしております。
+              </p>
+            </div>
           </div>
-        
+
+          <!-- FAQ 2 -->
+          <div class="py-6">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-start justify-between gap-4 text-left focus:outline-none group"
+              aria-expanded="true"
+            >
+              <span class="font-editorial text-base md:text-[17px] text-ink group-hover:text-champagneDark transition-colors leading-relaxed">
+                Q. セッションでお答えできないこと・禁止事項はありますか？
+              </span>
+              <span class="faq-icon text-champagneDark text-lg leading-none mt-1 select-none">−</span>
+            </button>
+            <div class="faq-panel mt-4 text-sm leading-[2.05] text-inkLight font-light space-y-3">
+              <p>
+                皆さまに安心して誠実な対話をお届けするため、以下の内容につきましてはセッションの対象外とさせていただいております。
+              </p>
+              <ul class="list-disc pl-5 space-y-1.5 text-ink">
+                <li>生死・寿命・病気の診断や治療方針など、医療・医学的判断に関わること</li>
+                <li>ギャンブル・投資・相場・宝くじの当落など、投機的な結果の予測</li>
+                <li>試験の合否・紛失物の捜索・犯罪や法的な係争・トラブルに関する判断</li>
+                <li>第三者のプライバシーを侵害する詮索や、他者を呪う・貶めるような意図のご依頼</li>
+                <li>録音・録画・スクリーンショットの無断撮影、およびセッション内容のSNS等への無断公開</li>
+                <li>公序良俗に反する行為、または迷惑行為・ハラスメントにあたる言動</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="py-6">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-start justify-between gap-4 text-left focus:outline-none group"
+              aria-expanded="false"
+            >
+              <span class="font-editorial text-base md:text-[17px] text-ink group-hover:text-champagneDark transition-colors leading-relaxed">
+                Q. 特別な準備やスピリチュアルな知識は必要ですか？
+              </span>
+              <span class="faq-icon text-champagneDark text-lg leading-none mt-1 select-none">+</span>
+            </button>
+            <div class="faq-panel hidden mt-4 text-sm leading-[2.05] text-inkLight font-light space-y-3">
+              <p>
+                特別な知識やご準備は不要です。「今モヤモヤしていること」「気になっているテーマ」を、うまく言葉にならなくてもそのままお話しください。一緒に整理しながら進めてまいります。
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="py-6">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-start justify-between gap-4 text-left focus:outline-none group"
+              aria-expanded="false"
+            >
+              <span class="font-editorial text-base md:text-[17px] text-ink group-hover:text-champagneDark transition-colors leading-relaxed">
+                Q. 予約の変更やキャンセルはどのように連絡すればよいですか？
+              </span>
+              <span class="faq-icon text-champagneDark text-lg leading-none mt-1 select-none">+</span>
+            </button>
+            <div class="faq-panel hidden mt-4 text-sm leading-[2.05] text-inkLight font-light space-y-3">
+              <p>
+                ご都合が変わられた際は、お早めにご連絡ください。日程変更のご相談やキャンセルの取り扱いにつきましては、ご予約確定時のご案内メールにて詳細をお伝えいたします。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hairline-divider max-w-5xl mx-auto"></div>
+
+    <!-- Profile Section -->
+    <section id="profile" class="py-24 md:py-32 px-6 bg-washiDark/50">
+      <div class="max-w-4xl mx-auto fade-in-section">
+        <div class="text-center mb-16">
+          <span class="font-display-serif text-xs tracking-[0.28em] text-champagneDark uppercase block mb-2">Profile</span>
+          <h2 class="font-editorial text-2xl md:text-3xl tracking-editorial text-ink font-normal">プロフィール</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
+          <div class="md:col-span-5">
+            <div class="aspect-[4/5] w-full max-w-xs mx-auto bg-washi border border-mist rounded-sm overflow-hidden shadow-[0_6px_28px_rgba(44,42,41,0.04)]">
+              <img
+                src="profile.jpg"
+                alt="彩映（いろは）プロフィール写真"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-6">
+            <div>
+              <p class="font-display-serif text-xs tracking-[0.24em] text-champagneDark uppercase">Spiritual Counselor</p>
+              <h3 class="font-editorial text-2xl text-ink mt-1 font-normal">
+                彩映 <span class="text-base text-inkLight font-light ml-2">- IROHA -</span>
+              </h3>
+            </div>
+
+            <div class="space-y-4 text-sm md:text-[15px] leading-[2.1] text-inkLight font-light">
+              <p>
+                潜在意識やハイヤーセルフとの対話を通して、ご自身の内なる声に気づき、軽やかに人生を選択していくためのサポートを行うスピリチュアルカウンセラー。
+              </p>
+              <p>
+                一人ひとりが本来持っている感覚や直感を尊重し、押し付けや依存のない、穏やかで地に足のついた対話を大切にしています。立ち止まりたい時や新しい一歩を踏み出したい時に、そっと灯りをともすような時間をお届けします。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hairline-divider max-w-5xl mx-auto"></div>
+    <!-- Booking & Contact Section -->
+    <section id="booking" class="py-24 md:py-32 px-6">
+      <div class="max-w-2xl mx-auto fade-in-section">
+        <div class="text-center mb-14">
+          <span class="font-display-serif text-xs tracking-[0.28em] text-champagneDark uppercase block mb-2">Reservation &amp; Contact</span>
+          <h2 class="font-editorial text-2xl md:text-3xl tracking-editorial text-ink font-normal">ご予約・お問い合わせ</h2>
+          <p class="mt-4 text-xs md:text-sm text-inkLight leading-relaxed">
+            セッションのご予約リクエストやご質問は、下記フォームよりお送りください。<br class="hidden sm:inline" />
+            内容を確認のうえ、通常2営業日以内にメールにてご返信いたします。
+          </p>
+          <div class="mt-5 inline-block px-5 py-3 bg-washiDark/70 border border-mist/80 rounded-sm text-xs md:text-sm text-ink leading-relaxed">
+            <p class="font-editorial tracking-wide text-ink">鑑定日</p>
+            <p class="mt-1 text-inkLight">月曜・火曜・水曜　11:00〜16:00</p>
+            <p class="text-inkLight">土日は要相談</p>
+          </div>
+        </div>
+
+        <form id="booking-form" class="bg-washiDark/40 border border-mist p-7 sm:p-10 rounded-sm space-y-6" novalidate>
+          <!-- Name -->
+          <div>
+            <label for="client-name" class="block text-xs tracking-wide text-ink mb-2">
+              お名前 <span class="text-champagneDark ml-1">*</span>
+            </label>
+            <input
+              id="client-name"
+              name="name"
+              type="text"
+              required
+              placeholder="例：山田 花子"
+              class="w-full px-4 py-3 bg-washi border border-mist focus:border-champagne focus:outline-none rounded-sm text-sm text-ink placeholder:text-inkLight/50 transition-colors"
+            />
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="client-email" class="block text-xs tracking-wide text-ink mb-2">
+              メールアドレス <span class="text-champagneDark ml-1">*</span>
+            </label>
+            <input
+              id="client-email"
+              name="email"
+              type="email"
+              required
+              placeholder="example@domain.com"
+              class="w-full px-4 py-3 bg-washi border border-mist focus:border-champagne focus:outline-none rounded-sm text-sm text-ink placeholder:text-inkLight/50 transition-colors"
+            />
+          </div>
+
+          <!-- Session Type & Plan -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="session-type" class="block text-xs tracking-wide text-ink mb-2">
+                ご希望のセッション <span class="text-champagneDark ml-1">*</span>
+              </label>
+              <select
+                id="session-type"
+                name="sessionType"
+                required
+                class="w-full px-4 py-3 bg-washi border border-mist focus:border-champagne focus:outline-none rounded-sm text-sm text-ink transition-colors"
+              >
+                <option value="">選択してください</option>
+                <option value="対面セッション">対面セッション</option>
+                <option value="オンライン（Zoom）セッション">オンライン（Zoom）セッション</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="session-plan" class="block text-xs tracking-wide text-ink mb-2">
+                ご希望のコース <span class="text-champagneDark ml-1">*</span>
+              </label>
+              <select
+                id="session-plan"
+                name="sessionPlan"
+                required
+                class="w-full px-4 py-3 bg-washi border border-mist focus:border-champagne focus:outline-none rounded-sm text-sm text-ink transition-colors"
+              >
+                <option value="">選択してください</option>
+                <option value="スタンダード 60分">スタンダード 60分</option>
+                <option value="じっくり深掘り 90分">じっくり深掘り 90分</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Preferred Dates -->
+          <div>
+            <label for="preferred-dates" class="block text-xs tracking-wide text-ink mb-2">
+              ご希望日時（第1希望〜第3希望など）
+            </label>
+            <textarea
+              id="preferred-dates"
+              name="preferredDates"
+              rows="3"
+              placeholder="例：第1希望 ○月○日 13:00〜&#10;第2希望 ○月○日 11:00〜"
+              class="w-full px-4 py-3 bg-washi border border-mist focus:border-champagne focus:outline-none rounded-sm text-sm text-ink placeholder:text-inkLight/50 transition-colors leading-relaxed"
+            ></textarea>
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label for="client-message" class="block text-xs tracking-wide text-ink mb-2">
+              ご相談内容・メッセージ
+            </label>
+            <textarea
+              id="client-message"
+              name="message"
+              rows="4"
+              placeholder="今気になっているテーマや、事前にお伝えしたいことなどがございましたらご記入ください。"
+              class="w-full px-4 py-3 bg-washi border border-mist focus:border-champagne focus:outline-none rounded-sm text-sm text-ink placeholder:text-inkLight/50 transition-colors leading-relaxed"
+            ></textarea>
+          </div>
+
+          <!-- Error / Status Notice -->
+          <div id="form-feedback" class="hidden text-xs leading-relaxed p-4 rounded-sm border"></div>
+
+          <!-- Submit Button -->
+          <div class="pt-2 text-center">
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-10 py-3.5 bg-ink text-washi text-xs md:text-sm tracking-editorial hover:bg-ink/90 transition-all duration-300 rounded-sm"
+            >
+              送信する
+            </button>
+          </div>
+
+          <p class="text-center text-xs text-inkLight leading-relaxed pt-2">
+            その他お問い合わせは<br />
+            <a href="mailto:iroha25channeling@gmail.com" class="text-ink underline underline-offset-4 hover:text-champagneDark transition-colors">
+              iroha25channeling@gmail.com
+            </a>
+            まで
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-mist bg-washiDark/60 py-12 px-6 text-center">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <p class="font-editorial text-lg tracking-editorial text-ink">
+        彩映 <span class="font-display-serif text-xs tracking-[0.22em] text-champagneDark ml-1">- IROHA -</span>
+      </p>
+      <p class="text-xs text-inkLight">
+        お問い合わせ：<a href="mailto:iroha25channeling@gmail.com" class="hover:text-ink underline underline-offset-4">iroha25channeling@gmail.com</a>
+      </p>
+      <p class="text-[11px] text-inkLight/80 pt-2">
+        &copy; <span id="copyright-year">2026</span> 彩映 - IROHA -. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById('copyright-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', !isHidden);
+          iconOpen.classList.toggle('hidden', isHidden);
+          iconClose.classList.toggle('hidden', !isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      // Fade-in observer
+      const fadeElements = document.querySelectorAll('.fade-in-section');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        fadeElements.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        fadeElements.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      // FAQ accordion
+      document.querySelectorAll('.faq-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const panel = btn.nextElementSibling;
+          const icon = btn.querySelector('.faq-icon');
+
+          btn.setAttribute('aria-expanded', String(!expanded));
+          if (panel) {
+            panel.classList.toggle('hidden', expanded);
+          }
+          if (icon) {
+            icon.textContent = expanded ? '+' : '−';
+          }
+        });
+      });
+
+      // Preselect session type from buttons
+      const sessionTypeSelect = document.getElementById('session-type');
+      document.querySelectorAll('.select-session-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = btn.getAttribute('data-select-session');
+          if (sessionTypeSelect && val) {
+            sessionTypeSelect.value = val;
+          }
+        });
+      });
+
+      // Form handling
+      const form = document.getElementById('booking-form');
+      const feedback = document.getElementById('form-feedback');
+
+      function showFeedback(message, isError) {
+        if (!feedback) return;
+        feedback.textContent = message;
+        feedback.classList.remove('hidden');
+        if (isError) {
+          feedback.className = 'text-xs leading-relaxed p-4 rounded-sm border border-red-300 bg-red-50/80 text-red-800';
+        } else {
+          feedback.className = 'text-xs leading-relaxed p-4 rounded-sm border border-champagne/70 bg-washi text-ink';
+        }
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const name = (document.getElementById('client-name')?.value || '').trim();
+          const email = (document.getElementById('client-email')?.value || '').trim();
+          const sessionType = (document.getElementById('session-type')?.value || '').trim();
+          const sessionPlan = (document.getElementById('session-plan')?.value || '').trim();
+          const preferredDates = (document.getElementById('preferred-dates')?.value || '').trim();
+          const message = (document.getElementById('client-message')?.value || '').trim();
+
+          if (!name || !email || !sessionType || !sessionPlan) {
+            showFeedback('お名前・メールアドレス・ご希望のセッション・ご希望のコースをご入力ください。', true);
+            return;
+          }
+
+          const subject = encodeURIComponent('【ご予約・お問い合わせ】' + sessionType + '（' + sessionPlan + '）');
+          const bodyLines = [
+            'お名前：' + name,
+            'メールアドレス：' + email,
+            'ご希望のセッション：' + sessionType,
+            'ご希望のコース：' + sessionPlan,
+            'ご希望日時：' + (preferredDates || '未記入'),
+            'ご相談内容・メッセージ：',
+            message || '未記入'
+          ];
+          const body = encodeURIComponent(bodyLines.join('\n'));
+
+          showFeedback(
+            '入力内容を確認しました。メールアプリが開かない場合は、iroha25channeling@gmail.com まで直接ご連絡ください。',
+            false
+          );
+
+          window.location.href = 'mailto:iroha25channeling@gmail.com?subject=' + subject + '&body=' + body;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
